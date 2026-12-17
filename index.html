@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسكه | مخمريات</title>
+<meta name="description" content="مسكه — مخمريات فاخرة: سوفاج، يارا، شمس الإمارات، اسكاندل. اطلب الآن بـ 100 ج.م.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{teal:{DEFAULT:'#14504f',deep:'#0c3736',soft:'#e8f0ee'},gold:{DEFAULT:'#d4a94a',light:'#f3d98a',dark:'#a8812c'}},fontFamily:{sans:['Cairo','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:#f3f6f4;color:#0c3736}
+.gold-text{background:linear-gradient(90deg,#a8812c,#f3d98a,#d4a94a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-gold{background:linear-gradient(135deg,#f3d98a,#d4a94a);color:#0c3736;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(212,169,74,.4)}
+.btn-teal{background:#14504f;color:#f3d98a;font-weight:700;transition:background .15s}
+.btn-teal:hover{background:#0c3736}
+:focus-visible{outline:3px solid #d4a94a;outline-offset:2px}
+.chip[aria-pressed="true"]{background:#14504f;color:#f3d98a;border-color:#14504f}
+#drawer{transition:transform .3s}
+.marquee{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- شريط الإعلان -->
+<div class="bg-teal-deep text-gold-light text-sm py-2 overflow-hidden">
+  <div class="marquee">
+    <span>✦ السعر 100 ج.م لكل مخمرية</span><span>✦ الدفع عبر انستا باي</span><span>✦ اطلب أكثر من نوع وأضفها للسلة</span><span>✦ السعر 100 ج.م لكل مخمرية</span><span>✦ الدفع عبر انستا باي</span><span>✦ اطلب أكثر من نوع وأضفها للسلة</span>
+  </div>
+</div>
+
+<!-- الهيدر -->
+<header class="bg-white border-b border-teal/10 sticky top-0 z-30">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
+    <button id="menuBtn" class="p-2" aria-label="القائمة" aria-expanded="false">
+      <svg width="26" height="26" fill="none" stroke="#14504f" stroke-width="2" stroke-linecap="round"><path d="M3 7h20M3 13h20M3 19h20"/></svg>
+    </button>
+    <a href="#top" class="flex items-center gap-2" aria-label="مسكه">
+      <img src="logo.png" alt="شعار مسكه" class="h-12 w-12 rounded-full object-cover">
+      <span class="text-xl font-black text-teal">مسكه</span>
+    </a>
+    <button id="cartBtn" class="relative p-2" aria-label="سلة المشتريات">
+      <svg width="26" height="26" fill="none" stroke="#14504f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h3l2.5 11h11L23 9H8"/><circle cx="11" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/></svg>
+      <span id="cartCount" class="absolute top-0 left-0 bg-gold text-teal-deep text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+    </button>
+  </div>
+  <nav id="menu" class="hidden border-t border-teal/10 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-col px-4 py-2 font-semibold">
+      <a class="py-2" href="#top">الرئيسية</a>
+      <a class="py-2" href="#types">أنواع المخمريات</a>
+      <a class="py-2" href="#order">طلب العطر</a>
+      <a class="py-2" href="#contact">تواصل معنا</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- البانر الرئيسي + المنتج -->
+<section class="max-w-5xl mx-auto px-4 py-6 grid md:grid-cols-2 gap-6 items-start">
+  <div>
+    <div class="relative rounded-2xl overflow-hidden bg-teal aspect-square flex items-center justify-center">
+      <span class="absolute top-3 right-3 bg-gold text-teal-deep text-sm font-bold rounded-full px-3 py-1">مخمريات</span>
+      <div id="bigBottle" class="w-2/3"></div>
+    </div>
+    <div class="grid grid-cols-4 gap-2 mt-3" id="thumbs"></div>
+  </div>
+
+  <div>
+    <p class="text-sm text-teal/70">الرئيسية / مخمريات</p>
+    <h1 class="text-3xl md:text-4xl font-black mt-1">مخمريات <span class="gold-text">مسكه</span></h1>
+    <p class="mt-1 text-gold-dark" aria-label="تقييم 5 من 5">★★★★★</p>
+    <p class="mt-3 text-3xl font-black text-teal">100 ج.م</p>
+
+    <p class="mt-4 font-semibold">اختر النوع:</p>
+    <div class="flex flex-wrap gap-2 mt-2" id="chips"></div>
+
+    <div class="flex items-center gap-3 mt-5">
+      <div class="flex items-center border border-teal/30 rounded-full bg-white">
+        <button class="w-10 h-10 text-xl" id="minus" aria-label="إنقاص">−</button>
+        <span id="qty" class="w-8 text-center font-bold">1</span>
+        <button class="w-10 h-10 text-xl" id="plus" aria-label="زيادة">+</button>
+      </div>
+      <button id="addMain" class="btn-teal rounded-full px-5 h-10 flex-1">أضف للسلة</button>
+    </div>
+    <button id="orderMain" class="btn-gold rounded-full w-full h-12 mt-3 text-lg">اطلب العطر</button>
+    <p class="text-sm mt-2 text-teal/70">يمكنك إضافة أكثر من نوع للسلة ثم إتمام الطلب دفعة واحدة.</p>
+
+    <div class="mt-5 bg-white rounded-2xl p-4 border border-teal/10">
+      <h2 class="font-bold mb-2">الوصف</h2>
+      <p class="leading-8">مخمريات مسكه برائحة تدوم وتملأ المكان. أربعة أنواع بشخصيات مختلفة: سوفاج، يارا، شمس الإمارات، واسكاندل — بسعر 100 ج.م فقط لكل نوع.</p>
+      <p class="mt-2 text-sm text-teal/80">الدفع: انستا باي على الرقم <span dir="ltr">01154620354</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- الأنواع -->
+<section id="types" class="max-w-5xl mx-auto px-4 py-8">
+  <h2 class="text-2xl font-black mb-4">أنواع المخمريات</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="cards"></div>
+</section>
+
+<!-- نموذج الطلب -->
+<section id="order" class="bg-teal py-10">
+  <div class="max-w-xl mx-auto px-4">
+    <h2 class="text-2xl font-black text-gold-light text-center">طلب العطر</h2>
+    <p class="text-center text-white/80 mt-1">أرسل طلبك وسنتواصل معك على واتساب لتأكيد السعر والتوصيل.</p>
+    <form id="orderForm" class="bg-white rounded-2xl p-5 mt-5 space-y-4">
+      <div>
+        <label for="name" class="block font-semibold mb-1">الاسم</label>
+        <input id="name" required class="w-full border border-teal/30 rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <label for="phone" class="block font-semibold mb-1">رقم الهاتف</label>
+        <input id="phone" type="tel" required inputmode="tel" class="w-full border border-teal/30 rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <label for="addr" class="block font-semibold mb-1">العنوان</label>
+        <input id="addr" required class="w-full border border-teal/30 rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <p class="font-semibold mb-1">طلبك</p>
+        <div id="summary" class="bg-teal-soft rounded-lg p-3 text-sm"></div>
+      </div>
+      <div>
+        <label for="notes" class="block font-semibold mb-1">ملاحظات (اختياري)</label>
+        <textarea id="notes" rows="2" class="w-full border border-teal/30 rounded-lg px-3 py-2"></textarea>
+      </div>
+      <p id="err" class="text-red-700 text-sm hidden" role="alert">أضف نوعاً واحداً على الأقل إلى السلة قبل إرسال الطلب.</p>
+      <button class="btn-gold rounded-full w-full h-12 text-lg" type="submit">إرسال الطلب عبر واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- الفوتر -->
+<footer id="contact" class="bg-teal-deep text-white/90 py-10">
+  <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+    <div class="flex items-center gap-3">
+      <img src="logo.png" alt="شعار مسكه" class="h-16 w-16 rounded-full object-cover">
+      <div><p class="text-xl font-black text-gold-light">مسكه</p><p class="text-sm">مخمريات</p></div>
+    </div>
+    <div class="space-y-1 text-sm">
+      <p class="font-bold text-gold-light">تواصل معنا</p>
+      <p>واتساب: <a class="underline" dir="ltr" href="https://wa.me/249913087377">+249913087377</a></p>
+      <p>انستجرام: <a class="underline" target="_blank" rel="noopener" href="https://www.instagram.com/mascka.83135911?fqnt=MTNxNzlzbmY3ZnJhNg==">mascka.83135911</a></p>
+      <p>العنوان: المنيا</p>
+    </div>
+    <div class="text-sm">
+      <p class="font-bold text-gold-light">طرق الدفع</p>
+      <p>انستا باي: <span dir="ltr">01154620354</span></p>
+    </div>
+  </div>
+  <p class="text-center text-xs text-white/60 mt-8">© مسكه — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- السلة -->
+<div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+<aside id="drawer" class="fixed top-0 bottom-0 left-0 w-80 max-w-[90%] bg-white z-50 flex flex-col -translate-x-full" aria-label="سلة المشتريات">
+  <div class="flex items-center justify-between p-4 border-b">
+    <h2 class="font-black text-lg">سلة المشتريات</h2>
+    <button id="closeCart" class="text-2xl" aria-label="إغلاق">×</button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div class="p-4 border-t">
+    <p class="flex justify-between font-bold mb-3"><span>الإجمالي</span><span id="total">0 ج.م</span></p>
+    <button id="checkout" class="btn-gold rounded-full w-full h-11">إتمام الطلب</button>
+  </div>
+</aside>
+
+<script>
+const PRICE = 100;
+const TYPES = [
+  {id:'sauvage', name:'سوفاج', c:'#7fb3d5'},
+  {id:'yara', name:'يارا', c:'#e8a0bf'},
+  {id:'shams', name:'شمس الإمارات', c:'#f3c969'},
+  {id:'scandal', name:'اسكاندل', c:'#b07cc6'}
+];
+let sel = TYPES[0].id, qty = 1, cart = {};
+const $ = s => document.querySelector(s);
+const nm = id => TYPES.find(t=>t.id===id).name;
+
+function bottle(color){
+  const g = 'g'+color.slice(1);
+  return `<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخمرية">
+    <defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#a8812c"/><stop offset=".5" stop-color="#f3d98a"/><stop offset="1" stop-color="#a8812c"/></linearGradient></defs>
+    <rect x="45" y="10" width="30" height="28" rx="4" fill="url(#${g})"/>
+    <rect x="52" y="36" width="16" height="14" fill="#d4a94a"/>
+    <rect x="15" y="50" width="90" height="140" rx="22" fill="${color}" opacity=".9" stroke="#f3d98a" stroke-width="3"/>
+    <rect x="30" y="85" width="60" height="70" rx="8" fill="#14504f" stroke="#f3d98a" stroke-width="2"/>
+    <text x="60" y="125" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="20" fill="#f3d98a">مسكه</text>
+    <text x="60" y="145" text-anchor="middle" font-family="Cairo" font-size="9" fill="#f3d98a">مخمريات</text>
+  </svg>`;
+}
+function renderMain(){
+  $('#bigBottle').innerHTML = bottle(TYPES.find(t=>t.id===sel).c);
+  $('#chips').innerHTML = TYPES.map(t=>`<button class="chip border border-teal/30 bg-white rounded-full px-4 py-1.5 font-semibold" aria-pressed="${t.id===sel}" data-id="${t.id}">${t.name}</button>`).join('');
+  $('#thumbs').innerHTML = TYPES.map(t=>`<button class="rounded-lg bg-teal p-2 ${t.id===sel?'ring-2 ring-gold':''}" data-id="${t.id}" aria-label="${t.name}">${bottle(t.c)}</button>`).join('');
+  $('#qty').textContent = qty;
+}
+function renderCards(){
+  $('#cards').innerHTML = TYPES.map(t=>`
+    <div class="bg-white rounded-2xl overflow-hidden border border-teal/10 flex flex-col">
+      <div class="bg-teal p-4"><div class="w-2/3 mx-auto">${bottle(t.c)}</div></div>
+      <div class="p-3 flex-1 flex flex-col">
+        <h3 class="font-bold">${t.name}</h3>
+        <p class="text-teal font-black mb-2">${PRICE} ج.م</p>
+        <button class="btn-teal rounded-full h-9 mt-auto text-sm" data-add="${t.id}">أضف للسلة</button>
+      </div>
+    </div>`).join('');
+}
+function add(id,n){ cart[id]=(cart[id]||0)+n; if(cart[id]<=0) delete cart[id]; renderCart(); }
+function renderCart(){
+  const ids = Object.keys(cart);
+  const count = ids.reduce((a,i)=>a+cart[i],0);
+  $('#cartCount').textContent = count;
+  $('#total').textContent = count*PRICE+' ج.م';
+  $('#cartItems').innerHTML = ids.length ? ids.map(i=>`
+    <div class="flex items-center justify-between gap-2 border-b pb-2">
+      <div><p class="font-bold">${nm(i)}</p><p class="text-sm text-teal/70">${PRICE} ج.م</p></div>
+      <div class="flex items-center gap-2">
+        <button class="w-7 h-7 border rounded-full" data-dec="${i}" aria-label="إنقاص">−</button>
+        <span>${cart[i]}</span>
+        <button class="w-7 h-7 border rounded-full" data-inc="${i}" aria-label="زيادة">+</button>
+      </div>
+    </div>`).join('') : '<p class="text-teal/70">السلة فارغة. اختر نوعاً وأضفه.</p>';
+  $('#summary').innerHTML = ids.length
+    ? ids.map(i=>`<p>${nm(i)} × ${cart[i]} = ${cart[i]*PRICE} ج.م</p>`).join('')+`<p class="font-bold mt-1">الإجمالي: ${count*PRICE} ج.م</p>`
+    : 'لم تضف أي نوع بعد.';
+}
+function openCart(o){
+  $('#drawer').style.transform = o ? 'translateX(0)' : '';
+  $('#overlay').classList.toggle('hidden',!o);
+}
+function goOrder(){ openCart(false); $('#order').scrollIntoView(); }
+
+document.addEventListener('click',e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  if(t.dataset.id && t.closest('#chips,#thumbs')){ sel=t.dataset.id; renderMain(); }
+  if(t.dataset.add){ add(t.dataset.add,1); openCart(true); }
+  if(t.dataset.inc) add(t.dataset.inc,1);
+  if(t.dataset.dec) add(t.dataset.dec,-1);
+});
+$('#plus').onclick=()=>{qty++;renderMain()};
+$('#minus').onclick=()=>{if(qty>1)qty--;renderMain()};
+$('#addMain').onclick=()=>{add(sel,qty);qty=1;renderMain();openCart(true)};
+$('#orderMain').onclick=()=>{add(sel,qty);qty=1;renderMain();goOrder()};
+$('#cartBtn').onclick=()=>openCart(true);
+$('#closeCart').onclick=$('#overlay').onclick=()=>openCart(false);
+$('#checkout').onclick=goOrder;
+$('#menuBtn').onclick=()=>{const m=$('#menu');m.classList.toggle('hidden');$('#menuBtn').setAttribute('aria-expanded',!m.classList.contains('hidden'))};
+$('#menu').onclick=()=>$('#menu').classList.add('hidden');
+
+$('#orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ids=Object.keys(cart);
+  if(!ids.length){$('#err').classList.remove('hidden');return}
+  $('#err').classList.add('hidden');
+  const count=ids.reduce((a,i)=>a+cart[i],0);
+  const lines=ids.map(i=>`- ${nm(i)} × ${cart[i]}`).join('\n');
+  const msg=`طلب جديد من موقع مسكه\nالاسم: ${$('#name').value}\nالهاتف: ${$('#phone').value}\nالعنوان: ${$('#addr').value}\n\nالطلب:\n${lines}\nالإجمالي: ${count*PRICE} ج.م\n${$('#notes').value?'ملاحظات: '+$('#notes').value+'\n':''}الدفع: انستا باي`;
+  window.open('https://wa.me/249913087377?text='+encodeURIComponent(msg),'_blank');
+});
+
+renderMain(); renderCards(); renderCart();
+</script>
+</body>
+</html>
